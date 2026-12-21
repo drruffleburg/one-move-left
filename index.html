@@ -99,6 +99,20 @@ body.large{--top:calc(52px + env(safe-area-inset-top));--bottom:calc(54px + env(
 .large #pages{margin-right:auto}.large #count{display:flex;padding:0 10px}
 
 
+#lydia{position:relative}
+#first{position:absolute;bottom:calc(100% + 10px);left:-52px;width:157px;padding:10px 8px 9px;border:2px solid #171419;border-radius:50%;background:var(--cream);box-shadow:3px 4px 0 var(--accent);color:#171419;text-align:center;text-transform:uppercase;font:italic 1000 15px/1.04 "Arial Black",Arial,sans-serif;letter-spacing:-.45px;-webkit-text-stroke:.4px;transform:rotate(-5deg)}
+#first:after{content:"";position:absolute;bottom:-16px;left:39%;width:20px;height:19px;background:var(--cream);clip-path:polygon(0 0,100% 0,14% 100%)}
+#lydia:hover #first,#lydia:focus-visible #first{background:white}
+#lydia:hover #first:after,#lydia:focus-visible #first:after{background:white}
+@media(max-aspect-ratio:4/3),(max-width:1000px){
+ :root.cover{--bottom:calc(129px + env(safe-area-inset-bottom))}
+}
+body.large:has(#first:not([hidden])){--bottom:calc(127px + env(safe-area-inset-bottom))}
+@media(max-height:500px) and (min-aspect-ratio:7/5) and (min-width:560px){
+ :root.cover{--bottom:7px}
+ #first{left:-62px;width:133px;font-size:13px}
+}
+
 #extras{position:absolute;bottom:49px;display:flex;gap:19px;pointer-events:auto}
 #extras a{display:flex;align-items:center;min-height:42px;font-size:14px;font-weight:600;color:var(--cream);text-decoration:none;white-space:nowrap}
 #extras a:hover,#extras a:focus-visible{color:var(--accent)}
@@ -146,7 +160,7 @@ body.large{--top:calc(52px + env(safe-area-inset-top));--bottom:calc(54px + env(
  <button id="pages" title="Browse pages (G)" aria-label="Browse pages"><svg><use href="#tiles"/></svg><span>Pages</span></button>
  <nav aria-label="More ways to read and watch" id="extras">
 <a href="One-Move-Left.pdf" target="_blank" rel="noopener" title="Open the PDF" aria-label="Open the PDF"><svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M12 10v8m-3-3 3 3 3-3"/></svg>PDF</a>
-<a href="https://youtube.com/shorts/jVsvnQD1YsM" target="_blank" rel="noopener noreferrer" aria-label="Watch Lydia’s Short on YouTube" title="Watch Lydia’s Short on YouTube"><svg viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="4" fill="#ff4937" stroke="none"/><path d="M10 9v6l5-3Z" fill="white" stroke="white"/></svg>Lydia<span>’s Short</span></a>
+<a id="lydia" href="https://youtube.com/shorts/jVsvnQD1YsM" target="_blank" rel="noopener noreferrer" aria-label="Watch Lydia’s Short on YouTube" title="Watch Lydia’s Short on YouTube"><svg viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="4" fill="#ff4937" stroke="none"/><path d="M10 9v6l5-3Z" fill="white" stroke="white"/></svg>Lydia<span>’s Short</span><strong id="first" hidden>Watch Lydia’s<br>Short first!</strong></a>
 </nav><button id="prev" class="turn" title="Previous page (←)" aria-label="Previous page"><svg><use href="#arrow"/></svg></button>
  <output id="count" aria-live="polite" aria-atomic="true"></output>
  <button id="next" class="turn" aria-label="Next page"><svg><use href="#arrow"/></svg></button>
@@ -565,6 +579,9 @@ const preload=new Image()
 function show(index){
  at=min(cards.length-1,max(0,index))
  const id=++serial,card=cards[at]
+ document.documentElement.classList.toggle('cover',at===0)
+ $('first').hidden=at!==0
+ $('lydia').setAttribute('aria-label',at===0?'Watch Lydia’s Short first on YouTube':'Watch Lydia’s Short on YouTube')
  ready=false;clock=0;sync();c.clearRect(0,0,1024,1536)
  page.alt=card.name+'. '+card.alt
  page.src=card.full
